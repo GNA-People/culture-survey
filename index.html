@@ -175,6 +175,13 @@ details.ft .ft-b{padding:0 14px 14px}
 body.submitted .page{display:none}
 body.submitted .done{display:block}
 
+/* lucky draw */
+.lucky{margin:28px auto 0;max-width:460px;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);padding:22px 22px 18px}
+.lucky .lbl{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.lucky .word{margin-top:10px;padding:22px 16px;border-radius:16px;background:var(--brand-soft);text-align:center;font-size:34px;font-weight:900;letter-spacing:-.01em;color:var(--brand-ink);line-height:1.2}
+.lucky .cap{margin-top:14px;font-size:15px;font-weight:700;color:var(--ink);text-align:center}
+.lucky .fine{margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.55;padding-top:12px;border-top:1px dashed var(--border-strong)}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -356,6 +363,12 @@ body.submitted .done{display:block}
   <div class="mark"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <h1>소중한 의견 감사합니다!</h1>
   <p>들려주신 이야기로 GNA다운 문화를 더 선명하게 정리할게요. 결과와 다음 계획도 꼭 다시 공유드릴게요.</p>
+  <div class="lucky">
+    <div class="lbl">럭키드로우 인증 키워드</div>
+    <div class="word" id="luckyWord">—</div>
+    <p class="cap">이 화면을 캡처해서 행사 당일에 보여주세요.</p>
+    <p class="fine">이 키워드는 본인을 식별하는 단어가 아니에요. 익명성을 보장하면서 럭키드로우 참여 확인 용도로만 쓰이며, 응답과 함께 저장되거나 별도로 기록되지 않아요.</p>
+  </div>
 </section>
 
 <script>
@@ -389,6 +402,7 @@ body.submitted .done{display:block}
   const LABELS = ['전혀 그렇지 않다','그렇지 않은 편이다','보통이다','그런 편이다','매우 그렇다'];
   const REQUIRED = ['q2','q3','q4','q5','q6','q7','q8','q9','q11','q12','q13','q14','q15','q16','q17','q18'];
   const FREE = ['q10','q19','q20','q21'];
+  const LUCKY = ['별똥별', '구름빵', '민들레', '바람개비', '달고나', '소라껍데기', '무지개', '돌고래', '물수제비', '풍선껌', '종이비행기', '여우비', '반딧불', '솜사탕', '고래상어', '눈사람', '조약돌', '튤립', '파도타기', '단풍잎', '은하수', '복숭아', '나침반', '연꽃', '코끼리', '벚꽃잎', '망원경', '오로라', '체리', '등대', '모래성', '유리병', '호두과자', '들국화', '펭귄', '수박바', '우산꽃', '해바라기', '고슴도치', '비눗방울', '딸기우유', '보름달', '귤껍질', '바다거북', '눈꽃', '낙하산', '다람쥐', '레몬에이드', '징검다리', '아이스크림', '고양이발', '팝콘', '아침이슬', '풍경소리', '감자튀김', '북극곰', '노을', '마시멜로', '연날리기', '도토리'];
   const esc = s => s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
   function scaleQ(id,text,tag){
@@ -508,6 +522,7 @@ body.submitted .done{display:block}
     }
   }
   function finish(){
+    document.getElementById('luckyWord').textContent = LUCKY[Math.floor(Math.random()*LUCKY.length)];
     document.body.classList.add('submitted');
     window.scrollTo({top:0,behavior:'smooth'});
   }
