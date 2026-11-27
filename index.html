@@ -382,7 +382,7 @@ body.submitted .done{display:block}
     <div class="lbl">럭키드로우 인증 키워드</div>
     <div class="word" id="luckyWord">—</div>
     <p class="cap">이 화면을 캡처해서 행사 당일에 보여주세요.</p>
-    <p class="fine">이 키워드는 본인을 식별하는 단어가 아니에요. 익명성을 보장하면서 럭키드로우 참여 확인 용도로만 쓰이며, 응답과 함께 저장되거나 별도로 기록되지 않아요.</p>
+    <p class="fine">이 키워드는 본인을 식별하는 단어가 아니에요. 익명성을 보장하면서 럭키드로우 참여 확인 용도로만 쓰이며, 응답 내용과 연결되지 않도록 따로 관리하며, 누가 어떤 키워드를 받았는지는 기록하지 않아요.</p>
   </div>
 </section>
 
@@ -420,7 +420,6 @@ body.submitted .done{display:block}
   const LABELS = ['전혀 그렇지 않다','그렇지 않은 편이다','보통이다','그런 편이다','매우 그렇다'];
   const REQUIRED = ['q2','q3','q4','q5','q6','q7','q8','q9','q11','q12','q13','q14','q15','q16','q17','q18'];
   const FREE = ['q10','q19','q20','q21'];
-  const LUCKY = ['별똥별', '구름빵', '민들레', '바람개비', '달고나', '소라껍데기', '무지개', '돌고래', '물수제비', '풍선껌', '종이비행기', '여우비', '반딧불', '솜사탕', '고래상어', '눈사람', '조약돌', '튤립', '파도타기', '단풍잎', '은하수', '복숭아', '나침반', '연꽃', '코끼리', '벚꽃잎', '망원경', '오로라', '체리', '등대', '모래성', '유리병', '호두과자', '들국화', '펭귄', '수박바', '우산꽃', '해바라기', '고슴도치', '비눗방울', '딸기우유', '보름달', '귤껍질', '바다거북', '눈꽃', '낙하산', '다람쥐', '레몬에이드', '징검다리', '아이스크림', '고양이발', '팝콘', '아침이슬', '풍경소리', '감자튀김', '북극곰', '노을', '마시멜로', '연날리기', '도토리'];
   const esc = s => s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
   function scaleQ(id,text,tag){
@@ -550,13 +549,13 @@ body.submitted .done{display:block}
     errBox.classList.remove('show');
     if(!ENDPOINT){
       console.log('preview mode (ENDPOINT 미설정) — 저장하지 않음', payload);
-      finish(); return;
+      finish('미리보기'); return;
     }
     try{
       const res = await fetch(ENDPOINT, {method:'POST', body: JSON.stringify(payload)});
       const data = await res.json().catch(()=>({}));
       if(!res.ok || !data.ok) throw new Error(data.error || ('HTTP '+res.status));
-      finish();
+      finish(data.keyword);
     }catch(err){
       submitBtn.disabled = false;
       submitBtn.textContent = label;
@@ -565,8 +564,10 @@ body.submitted .done{display:block}
       errBox.scrollIntoView({behavior:'smooth',block:'center'});
     }
   }
-  function finish(){
-    document.getElementById('luckyWord').textContent = LUCKY[Math.floor(Math.random()*LUCKY.length)];
+  function finish(keyword){
+    const box = document.querySelector('.lucky');
+    if(keyword){ document.getElementById('luckyWord').textContent = keyword; }
+    else { box.hidden = true; } // 중복 제출 등으로 키워드가 없으면 카드 숨김
     document.body.classList.add('submitted');
     window.scrollTo({top:0,behavior:'smooth'});
   }
